@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+
+<head>
+    <title>High Scores</title>
+    <style>
+        
+    body {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:url("space-bg.jpg");
+    background-size:cover;
+    font-family:Orbitron;
+}
+</style>
+    
+</head>
+<body>
+    
+    <h1>High Scores</h1>
+    <ul id="scoreList"></ul>
+
+    <a href="/">Back to Game</a>
+
+   <script>
+  fetch("/api/highscores")
+    .then(r => r.json())
+    .then(scores => {
+      const list = document.getElementById("scoreList");
+      scores.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = `${s.playerName} - ${s.score}`;
+        list.appendChild(li);
+      });
+    });
+</script>
+
+
+    
+</body>
+</html>
